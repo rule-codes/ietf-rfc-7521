@@ -1,0 +1,2 @@
+description: Use this package when an OAuth 2.0 client sends an assertion to the token endpoint, as an authorization grant or to authenticate itself, or a server reads it: the `assertion`, `client_assertion` and `client_assertion_type` parameters of RFC 7521 over the token request of ietf-rfc-6749.
+class: standard
