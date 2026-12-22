@@ -2,7 +2,7 @@ public import IETF_RFC_6749
 
 extension IETF.RFC.`7521` {
 
-    @frozen public struct Assertion: Hashable, Sendable {
+    @frozen public struct Assertion: Hashable {
 
         public let rawValue: String
 
@@ -17,10 +17,6 @@ extension IETF.RFC.`7521` {
             self.rawValue = rawValue
         }
     }
-}
-
-extension IETF.RFC.`7521`.Assertion: CustomStringConvertible {
-    public var description: String { rawValue }
 }
 
 extension IETF.RFC.`7521`.Assertion {
