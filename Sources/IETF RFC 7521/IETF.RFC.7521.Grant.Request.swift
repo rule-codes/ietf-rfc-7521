@@ -54,7 +54,7 @@ extension IETF.RFC.`7521`.Grant.Request {
     public init(body: String) throws(IETF.RFC.`6749`.Error) {
         var defined: [String: String] = [:]
         var extensions: [IETF.RFC.`6749`.Parameter] = []
-        for (name, value) in WHATWG.Form_URL_Encoded.parse(body) where !value.isEmpty {
+        for (name, value) in WHATWG.Form_URL_Encoded.Pairs(body) where !value.isEmpty {
             if Self.names.contains(name) {
                 guard defined[name] == nil else { throw .repeatedParameter(name) }
                 defined[name] = value
