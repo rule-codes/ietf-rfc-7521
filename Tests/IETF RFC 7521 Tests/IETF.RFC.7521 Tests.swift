@@ -40,7 +40,7 @@ extension `IETF.RFC.7521 Tests`.`RFC Example` {
 
     @Test
     func `4.2 an assertion authenticates the client of a code grant`() throws {
-        let request = try IETF.RFC.`6749`.Token.Request(
+        let request = try IETF.RFC.`7521`.Token.request(
             code: .init("n0esc3NRze7LTCu7iYzS6a5acc3f0ogp4"),
             clientAuthentication: .init(
                 type: `IETF.RFC.7521 Tests`.uri(`IETF.RFC.7521 Tests`.saml2Client),
@@ -55,8 +55,8 @@ extension `IETF.RFC.7521 Tests`.`RFC Example` {
         )
         let read = try IETF.RFC.`6749`.Token.Request(body: request.body)
         #expect(read == request)
-        #expect(try read.clientAuthentication?.type.value == `IETF.RFC.7521 Tests`.saml2Client)
-        #expect(try read.clientAuthentication?.assertion.rawValue == "PHNhbW...ZT")
+        #expect(try IETF.RFC.`7521`.Token.clientAuthentication(in: read)?.type.value == `IETF.RFC.7521 Tests`.saml2Client)
+        #expect(try IETF.RFC.`7521`.Token.clientAuthentication(in: read)?.assertion.rawValue == "PHNhbW...ZT")
     }
 }
 
@@ -126,7 +126,7 @@ extension `IETF.RFC.7521 Tests`.`Edge Case` {
             body: "grant_type=authorization_code&code=abc&client_assertion=x"
         )
         #expect(throws: IETF.RFC.`6749`.Error.missingParameter("client_assertion_type")) {
-            try request.clientAuthentication
+            try IETF.RFC.`7521`.Token.clientAuthentication(in: request)
         }
     }
 
@@ -136,7 +136,7 @@ extension `IETF.RFC.7521 Tests`.`Edge Case` {
             body: "grant_type=authorization_code&code=abc&client_assertion_type=urn%3Aa%3Ab"
         )
         #expect(throws: IETF.RFC.`6749`.Error.missingParameter("client_assertion")) {
-            try request.clientAuthentication
+            try IETF.RFC.`7521`.Token.clientAuthentication(in: request)
         }
     }
 
@@ -147,14 +147,14 @@ extension `IETF.RFC.7521 Tests`.`Edge Case` {
                 + "&client_assertion=x&client_assertion=y"
         )
         #expect(throws: IETF.RFC.`6749`.Error.repeatedParameter("client_assertion")) {
-            try request.clientAuthentication
+            try IETF.RFC.`7521`.Token.clientAuthentication(in: request)
         }
     }
 
     @Test
     func `4.2 an extension named client_assertion is refused when the initializer writes one`() {
         #expect(throws: IETF.RFC.`6749`.Error.repeatedParameter("client_assertion")) {
-            try IETF.RFC.`6749`.Token.Request(
+            try IETF.RFC.`7521`.Token.request(
                 code: .init("abc"),
                 clientAuthentication: .init(
                     type: `IETF.RFC.7521 Tests`.uri("urn:a:b"),
