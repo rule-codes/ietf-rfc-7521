@@ -33,3 +33,4 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `IETF.RFC.7521.Client.Authentication` (struct)
 - `IETF.RFC.7521.Grant` (enum)
 - `IETF.RFC.7521.Grant.Request` (struct)
+- `IETF.RFC.7521.Token` (enum)
